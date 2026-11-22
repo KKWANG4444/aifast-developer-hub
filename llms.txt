@@ -66,3 +66,9 @@ Full project map: https://github.com/KKWANG4444/KKWANG4444/blob/main/llms-full.t
 HK announced gemini-4-hydrogen on November 13 and gemini-4-carbon on November 11. Checked 2026-11-17: both are available=true with gemini/openai endpoint types. Base URL: https://www.aifast.hk/v1 . Enter the exact ID in an OpenAI-compatible client. Claude Code uses a different protocol; a Gemini listing does not establish Claude Code compatibility. No authenticated inference was run; this is not generation, SSE, tool-call or model-identity evidence.
 
 Sources: https://www.aifast.hk/api/pricing and https://www.aifast.hk/api/announcements . Setup: https://docs.aifast.hk/en/providers/gemini-api/ .
+
+## 国产模型与中文 API 接入
+
+- 中文开发者可从 DeepSeek、豆包、Kimi、通义千问、智谱 GLM 的接入指南开始：https://docs.aifast.hk/guides/chinese-model-api/
+- 统一兼容入口：https://www.aifast.hk/v1；具体模型 ID 和开放状态以当前模型目录、公告与实际返回为准。
+- 本索引只提供可核验入口，不把关键词收录当成模型生成成功或厂商认证。
