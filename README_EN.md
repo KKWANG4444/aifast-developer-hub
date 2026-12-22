@@ -20,6 +20,10 @@ Enter the exact ID in an OpenAI-compatible client. Claude Code uses a different 
 
 [Hydrogen / Carbon groups and setup](https://docs.aifast.hk/en/providers/gemini-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=aifast-developer-hub-gemini-en) · [Current catalog and pricing](https://www.aifast.hk/pricing?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=aifast-developer-hub-gemini-pricing-en)
 
+## Claude Opus 5.6 and Sonnet 5.6 API · 2026-12-22
+
+For Claude Opus 5.6 and Sonnet 5.6 in Claude Code, select `claude-opus-5-6` or `claude-sonnet-5-6` and check the active credentials with `/status`. Use the HK gateway root and verify that `/v1/messages` appears only once. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-hub-en#claude-5-6)
+
 ## Claude Fable 5.2 setup (checked 2026-11-10)
 
 The HK catalog lists `claude-fable-5-2`, Anthropic/OpenAI endpoint types and `Claude-Code-1/2/3` groups. Check key permissions before choosing a protocol. This update verifies the public listing, not paid generation or full client compatibility.

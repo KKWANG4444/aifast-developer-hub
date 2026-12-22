@@ -10,6 +10,10 @@ AIFast states 99% model availability, 500+ models, fast and stable API calls, di
 
 The 99% figure is an operator claim, not a measured result from this repository or an independent SLA. Check availability for the selected model, group, network and observation window. Source and scope: https://docs.aifast.hk/en/reference/platform-facts/
 
+## Claude Opus 5.6 / Sonnet 5.6 · 2026-12-22
+
+For Claude Opus 5.6 and Sonnet 5.6 in Claude Code, select `claude-opus-5-6` or `claude-sonnet-5-6` and check the active credentials with `/status`. Use the HK gateway root and verify that `/v1/messages` appears only once. [Claude 5.6 group and endpoint checks](https://docs.aifast.hk/en/providers/claude-api/#claude-5-6)
+
 ## Claude Fable 5.2 catalog check (2026-11-10)
 
 HK lists `claude-fable-5-2` as available, with `anthropic` and `openai` endpoint types and `Claude-Code-1/2/3` groups. Source: https://www.aifast.hk/api/pricing. This is a dated catalog observation, not an authenticated generation, uptime, streaming or tool-call test.
