@@ -19,8 +19,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, os, urllib.request
+          import json, os, re, urllib.request
+          from datetime import date, datetime
           from xml.etree import ElementTree
+          from zoneinfo import ZoneInfo
           repo = os.environ['REPOSITORY']
           rev = os.environ['REVISION']
           base = f"https://raw.githubusercontent.com/{repo}/{rev}"
@@ -33,19 +35,23 @@ jobs:
           assert "https://www.aifast.hk/v1" in html
           assert "openai_api_preflight.py" in html
           assert "claude-fable-5-2" in html and "2026-11-10" in html
+          assert "claude-opus-5-6" in html and "claude-sonnet-5-6" in html
           assert "https://docs.aifast.hk/en/providers/claude-api/" in html
           assert "not a paid generation" in html
           with urllib.request.urlopen(base + "/tools/base-url-checker/index.html", timeout=20) as r:
               tool = r.read().decode("utf-8")
           assert "OpenAI Base URL Checker" in tool and "v1/v1" in tool
           assert 'application/ld+json' in html and 'FAQPage' in html
-          for path in ('robots.txt', 'sitemap.xml'):
-              with urllib.request.urlopen(base + '/' + path, timeout=20) as r:
-                  assert r.status == 200 and r.read()
+          with urllib.request.urlopen(base + '/robots.txt', timeout=20) as r:
+              assert r.status == 200 and r.read()
           with urllib.request.urlopen(base + '/sitemap.xml', timeout=20) as r:
               sitemap = ElementTree.fromstring(r.read())
           ns = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
           home = [item for item in sitemap.findall('s:url', ns) if item.findtext('s:loc', namespaces=ns) == 'https://kkwang4444.github.io/aifast-developer-hub/']
-          assert len(home) == 1 and home[0].findtext('s:lastmod', namespaces=ns) == '2026-11-17'
+          assert len(home) == 1, '站点地图应包含唯一首页'
+          changed = date.fromisoformat(home[0].findtext('s:lastmod', namespaces=ns))
+          dates = re.findall(r'(?:Checked on|Updated)\s+(\d{4}-\d{2}-\d{2})', html)
+          assert dates and changed >= max(map(date.fromisoformat, dates)), '站点地图早于首页更新'
+          assert changed <= datetime.now(ZoneInfo('Asia/Hong_Kong')).date(), '首页更新日期在未来'
           print(json.dumps({"index": "ok", "h1": 1, "seo_geo": "ok", "bytes": len(html)}))
           PY
