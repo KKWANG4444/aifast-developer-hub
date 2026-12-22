@@ -27,8 +27,11 @@ class SitemapTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'index.html').write_text((ROOT / 'index.html').read_text(), encoding='utf-8')
-            (root / 'sitemap.xml').write_text(
-                (ROOT / 'sitemap.xml').read_text().replace('2026-11-17', '2026-09-01'), encoding='utf-8')
+            tree = ElementTree.parse(ROOT / 'sitemap.xml')
+            homepage = tree.find('s:url', MODULE.NAMESPACE)
+            self.assertEqual(homepage.findtext('s:loc', namespaces=MODULE.NAMESPACE), MODULE.BASE)
+            homepage.find('s:lastmod', MODULE.NAMESPACE).text = '2000-01-01'
+            tree.write(root / 'sitemap.xml', encoding='utf-8')
             with self.assertRaisesRegex(AssertionError, '日期早于正文更新'):
                 MODULE.audit(root)
 

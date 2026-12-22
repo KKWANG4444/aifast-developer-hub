@@ -20,6 +20,10 @@ HK [上架公告](https://www.aifast.hk/api/announcements)已发布 `gemini-4-hy
 
 [Hydrogen / Carbon 分组与接入教程](https://docs.aifast.hk/providers/gemini-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=aifast-developer-hub-gemini) · [当前模型与价格](https://www.aifast.hk/pricing?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=aifast-developer-hub-gemini-pricing)
 
+## Claude Opus 5.6 与 Sonnet 5.6 API · 2026-12-22
+
+Claude Code 配置 Claude Opus 5.6 或 Sonnet 5.6 时，选择 `claude-opus-5-6` 或 `claude-sonnet-5-6`，用 `/status` 核对认证来源。HK 网关填根地址，确认最终请求是 `/v1/messages`，避免重复拼接 `/v1`。 [Claude 5.6 分组与接口核对](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=claude56-hub-zh#claude-5-6)
+
 ## Claude Fable 5.2 接入入口（2026-11-10）
 
 HK 目录已列出 `claude-fable-5-2`，声明 Anthropic 与 OpenAI 端点、`Claude-Code-1/2/3` 分组。先核对 Key 权限，再选对应协议；本次为公开目录核验，没有执行付费生成测试。
