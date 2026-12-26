@@ -12,6 +12,12 @@ This repository is a practical entry point for **OpenAI-compatible API testing**
 
 [![Gemini 4 Argon update](https://img.shields.io/badge/Gemini_4_Argon-2026--10--15-blue)](https://github.com/KKWANG4444/ai-api-proxy-china-guide/blob/main/gemini-4-argon-guide.md)
 
+## 2026-12-27 HK flagship models (GPT-6.3 Astra, Claude 5.6, Gemini 4 Neon)
+
+Rechecked against the HK [public catalog](https://www.aifast.hk/api/pricing) on 2026-12-27: **`gpt-6.3-astra`** (`openai`/`openai-response`, 9 Azure/Codex/Direct groups), **`claude-opus-5-6`** and **`claude-sonnet-5-6`** (two CCMAX groups, `anthropic`/`openai`), **`gemini-4-neon`** (`gemini`/`openai`), and Chinese flagships **`deepseek-v4.1-flash`**, **`glm-5.4`**, **`kimi-k2.7-code`**, **`hy4.1-flash`**, **`qwen3.5-plus`** are live in `/api/pricing`. Verify key access with `/v1/models` before migrating workloads.
+
+[GPT-6.3 Astra setup](https://docs.aifast.hk/en/providers/openai-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=developer-hub-gpt63-en) · [Claude 5.6 setup](https://docs.aifast.hk/en/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=developer-hub-claude56-flagship-en#claude-5-6) · [Gemini 4 Neon setup](https://docs.aifast.hk/en/providers/gemini-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=developer-hub-gemini-neon-en)
+
 ## Gemini 4 Hydrogen / Carbon setup update (2026-11-17)
 
 HK [announcements](https://www.aifast.hk/api/announcements) list `gemini-4-hydrogen` (November 13) and `gemini-4-carbon` (November 11). The [public catalog](https://www.aifast.hk/api/pricing), checked on 2026-11-17, marks both as `available=true` with `gemini` and `openai` endpoint types. OpenAI-compatible Base URL: `https://www.aifast.hk/v1`.

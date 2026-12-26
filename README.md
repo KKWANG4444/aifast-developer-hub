@@ -12,6 +12,12 @@
 
 > **可用性说明：** 99% 是平台第一方产品口径，不是本仓库实测成功率或独立 SLA。来源与适用范围见 [HK 平台事实](https://docs.aifast.hk/reference/platform-facts/)，实际可用性应按模型、分组、部署网络和统计窗口测量。
 
+## 2026-12-27 HK 最新旗舰模型接入（GPT-6.3 Astra / Claude 5.6 / Gemini 4 Neon）
+
+2026-12-27 复核 HK [公开目录](https://www.aifast.hk/api/pricing)：最新旗舰 **`gpt-6.3-astra`**（`openai`/`openai-response`，9 个 Azure/Codex/官方直连分组）、**`claude-opus-5-6`** 与 **`claude-sonnet-5-6`**（两个 CCMAX 分组，`anthropic`/`openai`）、**`gemini-4-neon`**（`gemini`/`openai`），以及国产最新 **`deepseek-v4.1-flash`**、**`glm-5.4`**、**`kimi-k2.7-code`**、**`hy4.1-flash`**、**`qwen3.5-plus`** 均在实时目录中。接入前请先用 `python3 tools/openai_api_preflight.py` 与 `/v1/models` 核对当前 Key 权限。
+
+[GPT-6.3 Astra 接入](https://docs.aifast.hk/providers/openai-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=developer-hub-gpt63-zh) · [Claude 5.6 分组核对](https://docs.aifast.hk/providers/claude-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=developer-hub-claude56-flagship-zh#claude-5-6) · [Gemini 4 Neon 接入](https://docs.aifast.hk/providers/gemini-api/?utm_source=github&utm_medium=repository&utm_campaign=integration-guide&utm_content=developer-hub-gemini-neon-zh)
+
 ## Gemini 4 Hydrogen / Carbon 接入更新（2026-11-17）
 
 HK [上架公告](https://www.aifast.hk/api/announcements)已发布 `gemini-4-hydrogen`（11 月 13 日）和 `gemini-4-carbon`（11 月 11 日）。2026-11-17 [公开目录](https://www.aifast.hk/api/pricing)均标记 `available=true`，声明 `gemini`、`openai` 端点类型；OpenAI-compatible Base URL 保持 `https://www.aifast.hk/v1`。
